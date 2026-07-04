@@ -59,10 +59,13 @@ public class TimerService
     public void Reset()
     {
         _timer.Stop();
+        var wasBreakPhase = !IsFocusPhase;
         IsFocusPhase = true;
         _totalSeconds = _focusSeconds;
         RemainingSeconds = _focusSeconds;
         PomodoroCount = 0;
+        if (wasBreakPhase)
+            PhaseChanged?.Invoke();
         Tick?.Invoke();
     }
 
