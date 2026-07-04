@@ -1,12 +1,92 @@
-﻿<Window x:Class="Pomodoro.MainWindow"
+<Window x:Class="Pomodoro.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Pomodoro"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        xmlns:vm="clr-namespace:Pomodoro.ViewModels"
+        Title="🍅 番茄钟" Height="400" Width="320"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent">
+    <Window.Resources>
+        <SolidColorBrush x:Key="FocusColor" Color="#E74C3C"/>
+        <SolidColorBrush x:Key="BreakColor" Color="#27AE60"/>
+        <SolidColorBrush x:Key="BgColor" Color="#2C3E50"/>
+        <SolidColorBrush x:Key="TextColor" Color="#ECF0F1"/>
 
-    </Grid>
+        <vm:PhaseToColorConverter x:Key="PhaseToColorConverter"
+            FocusColor="{StaticResource FocusColor}"
+            BreakColor="{StaticResource BreakColor}"/>
+    </Window.Resources>
+
+    <Border CornerRadius="16" Background="{StaticResource BgColor}"
+            MouseLeftButtonDown="Border_MouseDown">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Button Grid.Row="0" Content="✕" Width="30" Height="30"
+                    HorizontalAlignment="Right"
+                    Background="Transparent" Foreground="{StaticResource TextColor}"
+                    BorderThickness="0" FontSize="16"
+                    Click="Close_Click" Cursor="Hand"/>
+
+            <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="{Binding TimeDisplay}"
+                           FontSize="64" FontWeight="Bold" FontFamily="Consolas"
+                           Foreground="{StaticResource TextColor}"
+                           HorizontalAlignment="Center"/>
+                <TextBlock Text="{Binding PhaseLabel}" FontSize="18"
+                           Foreground="{Binding IsFocusPhase,
+                               Converter={StaticResource PhaseToColorConverter}}"
+                           HorizontalAlignment="Center" Margin="0,8,0,0"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal"
+                        HorizontalAlignment="Center" Margin="0,10,0,15">
+                <TextBlock Text="🍅 × " FontSize="16" Foreground="{StaticResource TextColor}"/>
+                <TextBlock Text="{Binding PomodoroCount}"
+                           FontSize="16" FontWeight="Bold"
+                           Foreground="{StaticResource TextColor}"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="3" HorizontalAlignment="Center">
+                <Button Content="{Binding StartButtonText}"
+                        Command="{Binding StartCommand}"
+                        Width="140" Height="40" Margin="0,0,0,8"
+                        FontSize="16"
+                        Background="{StaticResource FocusColor}"
+                        Foreground="White" BorderThickness="0" Cursor="Hand">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="8"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+                <Button Content="↺ 重置"
+                        Command="{Binding ResetCommand}"
+                        Width="140" Height="36" FontSize="14"
+                        Background="Transparent"
+                        Foreground="{StaticResource TextColor}"
+                        BorderBrush="#555" BorderThickness="1" Cursor="Hand">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="8"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </StackPanel>
+
+            <Button Grid.Row="4" Content="⚙ 设置"
+                    Command="{Binding OpenSettingsCommand}"
+                    Background="Transparent" Foreground="#888"
+                    BorderThickness="0" FontSize="12" Cursor="Hand"
+                    HorizontalAlignment="Center" Margin="0,15,0,0"/>
+        </Grid>
+    </Border>
 </Window>
